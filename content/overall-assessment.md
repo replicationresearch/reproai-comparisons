@@ -1,0 +1,12 @@
+**DeepSeek was useful for initial checks of the available materials, and some of its positive findings gave false assurance.** Several headline estimates reproduced in Wald. The audit’s logistic regression table marked coefficients as reproduced when the printed values differed from those supported by its saved computation. In Miranda, the workbook counts matched. The audit used a literal symbol check to conclude that no proliferation markers remained. Reconciling old and current gene names identified three. In Pennington, the main reaction-time and AUDIT results reproduced, and the trial files contradicted the audit’s claim that everyone saw the same block order. The follow-ups also uncovered a study error, the swapped Coping and Conformity labels. Missing that error is a gap in audit coverage. [Wald](#wald-2024), [Miranda](#miranda-2019), [Pennington](#pennington-2020)
+
+### What each model contributed
+
+- **Münster DeepSeek-V4-Flash** checked available results and release contents. Its reports surfaced some discrepancies and explicitly left some claims unresolved.
+- **GPT Sol 6.2** added raw-to-analysis reconstruction, granular checks against the published tables, and estimates under alternative assumptions. It also raised a false alarm about a Supplement S1 *p* value in Pennington.
+- **Claude Opus 5.5** extended the checks through further source and preprocessing work. It recovered a published validation AUC from external data in Miranda and matched reported reaction-time mediation estimates using go trials in Kiss and Linnell. It reused GPT scripts for parts of Wald. [Kiss and Linnell](#kiss-linnell-2024)
+- **Gemini 4 Neon** compared report pairs and checked disputed claims against the cited evidence, including the Pennington supplement. This was an evaluation of the audits.
+
+**For editorial use, treat DeepSeek as a first pass.** Before accepting a consequential result as reproduced, verify the precise claim against the final publication, trace the inputs and preprocessing, and check that runnable code and saved results support it within a stated tolerance. Independently rerun critical checks where feasible. Record unavailable checks as unverified, and label sensitivity analyses separately.
+
+Three of the five original audits are confirmed DeepSeek runs. The other two are labelled ReproAI and have unspecified initial model provenance. The runs differed in materials, access, tools, and scope. These cases demonstrate failure modes without establishing their frequency or ranking the models.

@@ -14,7 +14,22 @@
 <h1>ReproAI Comparisons</h1>
 <p class="lead">Gemini 4 Neon evaluated two report pairs for each of five papers. It compared the original audit with GPT Sol 6.2 and with Claude Opus 5.5. The evaluations distinguish reproducibility of the published analysis, errors in the audit, and exploratory sensitivity analyses.</p>
 </div></header>
-<main id="content" class="frame layout">
+<main id="content" class="frame">
+<section class="assessment" id="overall-assessment" aria-labelledby="assessment-heading">
+<h2 id="assessment-heading">Overall assessment</h2>
+<p class="byline">Agreed by Gemini 4 Neon, Claude Opus 5.5, GPT Sol 6.2 and Münster DeepSeek-V4-Flash.</p>
+<p><strong>DeepSeek was useful for initial checks of the available materials, and some of its positive findings gave false assurance.</strong> Several headline estimates reproduced in Wald. The audit’s logistic regression table marked coefficients as reproduced when the printed values differed from those supported by its saved computation. In Miranda, the workbook counts matched. The audit used a literal symbol check to conclude that no proliferation markers remained. Reconciling old and current gene names identified three. In Pennington, the main reaction-time and AUDIT results reproduced, and the trial files contradicted the audit’s claim that everyone saw the same block order. The follow-ups also uncovered a study error, the swapped Coping and Conformity labels. Missing that error is a gap in audit coverage. <a href="#wald-2024">Wald</a>, <a href="#miranda-2019">Miranda</a>, <a href="#pennington-2020">Pennington</a></p>
+<h3>What each model contributed</h3>
+<ul>
+<li><strong>Münster DeepSeek-V4-Flash</strong> checked available results and release contents. Its reports surfaced some discrepancies and explicitly left some claims unresolved.</li>
+<li><strong>GPT Sol 6.2</strong> added raw-to-analysis reconstruction, granular checks against the published tables, and estimates under alternative assumptions. It also raised a false alarm about a Supplement S1 <em>p</em> value in Pennington.</li>
+<li><strong>Claude Opus 5.5</strong> extended the checks through further source and preprocessing work. It recovered a published validation AUC from external data in Miranda and matched reported reaction-time mediation estimates using go trials in Kiss and Linnell. It reused GPT scripts for parts of Wald. <a href="#kiss-linnell-2024">Kiss and Linnell</a></li>
+<li><strong>Gemini 4 Neon</strong> compared report pairs and checked disputed claims against the cited evidence, including the Pennington supplement. This was an evaluation of the audits.</li>
+</ul>
+<p><strong>For editorial use, treat DeepSeek as a first pass.</strong> Before accepting a consequential result as reproduced, verify the precise claim against the final publication, trace the inputs and preprocessing, and check that runnable code and saved results support it within a stated tolerance. Independently rerun critical checks where feasible. Record unavailable checks as unverified, and label sensitivity analyses separately.</p>
+<p>Three of the five original audits are confirmed DeepSeek runs. The other two are labelled ReproAI and have unspecified initial model provenance. The runs differed in materials, access, tools, and scope. These cases demonstrate failure modes without establishing their frequency or ranking the models.</p>
+</section>
+<div class="layout">
 <nav class="contents" aria-label="Studies"><h2>Studies</h2><ul><li><a href="#miranda-2019">Miranda et al. (2019)</a></li><li><a href="#wald-2024">Wald et al. (2024)</a></li><li><a href="#kiss-linnell-2024">Kiss and Linnell (2024)</a></li><li><a href="#pennington-2020">Pennington et al. (2020)</a></li><li><a href="#schenk-2024">Schenk, Müller and Keiser (2024)</a></li></ul></nav>
 <div><section class="study" id="miranda-2019">
 <p class="byline">Miranda et al. (2019)</p>
@@ -108,6 +123,7 @@
 <p><strong>Unresolved disagreements.</strong> Whether fixed D-efficient vignettes require a stimulus random intercept (ICC≈0.025, below the paper's 0.05 rule, yet design effect≈1.6) and how to grade exploratory sensitivities and the prose discrepancies remain judgment calls. Opus also notes the license conflict and Table 1 vs. codebook numbering mismatch.</p></div>
 </details>
 </section></div>
+</div>
 </main>
 <footer><div class="frame"><a href="https://www.replicationresearch.org/reprohack/">ReproHack Münster</a></div></footer>
 </body>

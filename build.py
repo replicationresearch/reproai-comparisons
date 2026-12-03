@@ -102,14 +102,22 @@ def main():
         sections.append(study_section(study))
         for model in MODEL_LABELS:
             build_report(study, model)
+    assessment = render((ROOT / "content" / "overall-assessment.md").read_text())
     content = f"""<header><div class="frame">
 <a class="wordmark" href="{REPROHACK}">ReproHack Münster</a>
 <h1>ReproAI Comparisons</h1>
 <p class="lead">Gemini 4 Neon evaluated two report pairs for each of five papers. It compared the original audit with GPT Sol 6.2 and with Claude Opus 5.5. The evaluations distinguish reproducibility of the published analysis, errors in the audit, and exploratory sensitivity analyses.</p>
 </div></header>
-<main id="content" class="frame layout">
+<main id="content" class="frame">
+<section class="assessment" id="overall-assessment" aria-labelledby="assessment-heading">
+<h2 id="assessment-heading">Overall assessment</h2>
+<p class="byline">Agreed by Gemini 4 Neon, Claude Opus 5.5, GPT Sol 6.2 and Münster DeepSeek-V4-Flash.</p>
+{assessment}
+</section>
+<div class="layout">
 <nav class="contents" aria-label="Studies"><h2>Studies</h2><ul>{toc}</ul></nav>
 <div>{"".join(sections)}</div>
+</div>
 </main>"""
     (DOCS / "index.html").write_text(page("ReproAI Comparisons", content), encoding="utf-8")
 
