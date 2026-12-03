@@ -1,0 +1,47 @@
+[
+  {
+    "id": "miranda-2019",
+    "label": "Miranda et al. (2019)",
+    "title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers",
+    "article": "https://doi.org/10.1073/pnas.1818210116",
+    "primary": "REPRO_CHECK_Miranda_2019_CancerStemness.md",
+    "primary_model": "Münster DeepSeek",
+    "summary": "The released gene counts reproduce, and reconciling gene aliases reveals three retained proliferation-list genes. Opus independently recovers the validation AUC from GEO. Differences in the immunity correlations remain unresolved because the authors’ scoring workflow is unavailable."
+  },
+  {
+    "id": "wald-2024",
+    "label": "Wald et al. (2024)",
+    "title": "Gender Differences in Climbing up the Ladder",
+    "article": "https://doi.org/10.1177/09567976241266778",
+    "primary": "REPRO_CHECK_Wald_2024_ClimbingLadder.md",
+    "primary_model": "Münster DeepSeek",
+    "summary": "The headline estimates reproduce in both studies. GPT and Opus verified the raw-to-clean data chain, and Neon found that DeepSeek’s printed logistic coefficients differ from its saved computation. The follow-ups also show how Figure 1 depends on the choice of risk set."
+  },
+  {
+    "id": "kiss-linnell-2024",
+    "label": "Kiss and Linnell (2024)",
+    "title": "Mood, arousal, and background music during sustained attention",
+    "article": "https://doi.org/10.1038/s41598-024-60218-z",
+    "primary": "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
+    "primary_model": "ReproAI",
+    "summary": "The music conditions differ in several measures, but the reaction-time evidence weakens when trials are grouped by participant. Opus traces some published contrasts to pooled regressions and recovers the reported reaction-time mediation estimates from go trials."
+  },
+  {
+    "id": "pennington-2020",
+    "label": "Pennington et al. (2020)",
+    "title": "Where’s the wine? Attentional bias towards alcohol",
+    "article": "https://doi.org/10.1111/add.14997",
+    "primary": "REPRO_CHECK_Pennington_2020_WherestheWine.md",
+    "primary_model": "Münster DeepSeek",
+    "summary": "The main reaction-time and AUDIT results reproduce. Both follow-up audits recover the trial-level exclusion rule and find that Coping and Conformity labels are swapped. Opus also tests the effect of block order, and Neon corrects the GPT report’s reading of a Supplement S1 p value."
+  },
+  {
+    "id": "schenk-2024",
+    "label": "Schenk, Müller and Keiser (2024)",
+    "title": "Social Status and the Moral Acceptance of Artificial Intelligence",
+    "article": "https://doi.org/10.15195/v11.a36",
+    "primary": "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
+    "primary_model": "ReproAI",
+    "summary": "The regression tables reproduce. Neon confirms that the ReproAI report mislocated a framing test, and both follow-up audits qualify the AIC comparison. Opus also finds that accounting for repeated ratings of the same AI vignette widens uncertainty about the status effect."
+  }
+]

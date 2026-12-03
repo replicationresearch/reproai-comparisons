@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennington et al. (2020) · Claude Opus 5.5</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="frame"><a class="wordmark" href="../../#pennington-2020">ReproAI Comparisons</a>
+<p class="lead">Claude Opus 5.5</p></div></header>
+<main id="content" class="frame report">
+<h1>Pennington et al. (2020): independent computational reproducibility check</h1>
+<p><strong>Engine</strong> Claude Opus 5.5 · <strong>Date</strong> 3 December 2026 · <strong>Rules</strong> Initial-check runbook Step 3 and REPRO_STANDARDS.md
+<strong>Article</strong> <em>Where's the wine?</em>, <em>Addiction</em> 115(9), 1650–1659, <a href="https://doi.org/10.1111/add.14997">10.1111/add.14997</a>. Page numbers are those printed in the 10-page Wiley PDF.
+<strong>Data</strong> <a href="https://osf.io/46sn8/">OSF 46sn8</a>: 516 MATLAB files (129 people × 4 tasks), two workbooks, preregistration, questionnaires, experimenter sheet. The Wiley S1/S2 files are SHA-256 identical to the OSF copies.
+<strong>Mode</strong> Reconstruction from trials in Python, cross-check in R 4.6.1. Python 3.14.6, numpy 2.5.1, scipy 1.18.1, pandas 3.0.3, statsmodels 0.15.0. The deposit has no author analysis code, so author software was not run. The standards ask for approval of the claim list before checking; that was not possible in a non-interactive run.</p>
+<h2>Verdict</h2>
+<p>The main RT results, the AUDIT-only regression, and the trial-to-workbook chain reproduce. Three of four VCS alphas round to the printed value; the fourth is .965 against .97. Three points change how the results should be read:</p>
+<ol>
+<li>Block order explains 32% of the variance in the attentional-bias (AB) score. The bias is absent on average among people who saw alcohol targets first. The AUDIT slope survives adjustment for order.</li>
+<li>The stated exclusion rule is not the rule applied, and S1's reassurance covers the ANOVA main effects only.</li>
+<li>Table 1 reports reliability of raw RT among the small subsets with no errors. It does not describe the AB score.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Conventions</h2>
+<p>A value reproduces if it rounds to the printed precision. ANOVA effects are 1-df paired contrasts; partial η² = F/(F+98); d_z = mean difference / SD of differences; OLS with conventional SEs; Pearson r; raw Cronbach's α. Alternatives not in the paper or preregistration are labelled <strong>exploratory</strong>.</p>
+<h2>Source trace</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decoding</td>
+<td>RT (s) = <code>response_time</code> + <code>onset</code>. Columns are presentation positions; <code>block</code> gives the target type. <code>block</code> is [1,2,3,4] for 64 people and [4,3,2,1] for 65, matching <code>CB</code> = 1/2.</td>
+</tr>
+<tr>
+<td>Answer key</td>
+<td>Absent correct = no target box. Present correct = modal box per stimulus.</td>
+</tr>
+<tr>
+<td>Trials → <code>VisSearch_Raw</code> D:S</td>
+<td>967/967 non-blank RT cells (difference 0.0) and 1,008/1,008 accuracy cells (tolerance .006) match after joining on ID. Three IDs are formatted differently; matching by value (RT tolerance .005 s) then pairs all 129 people uniquely. 41 RT cells are blank; every one has zero accuracy.</td>
+</tr>
+<tr>
+<td><code>Raw_Accuracy…xlsx</code></td>
+<td>1,584/1,584 RT and accuracy cells identical for the retained 99.</td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>Stimulus filenames, block codes and the experimenter sheet agree that <code>CB</code> 1 starts on alcohol. RT condition labels are right.</td>
+</tr>
+<tr>
+<td>Questionnaires</td>
+<td>1,290/1,290 AUDIT and 1,548/1,548 DMQ responses match. ACQ matches once items 3, 8, 11 are reversed (8 − x). Sex and age match for all files. Retained totals match.</td>
+</tr>
+<tr>
+<td>Outliers</td>
+<td>Four cells across two people recoded, as documented. <code>Analysis Data</code> AB = P = Y − X.</td>
+</tr>
+<tr>
+<td><strong>DMQ labels</strong></td>
+<td><strong><code>Coping</code> is items 7, 11, 12; <code>Conformity</code> is items 2, 3, 9: swapped (ADV-001).</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Numerical results</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Published</th>
+<th>Recomputed</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample, p. 3</td>
+<td>99; 64 female; age 20.77 (2.98); AUDIT 12.89 (5.79), 3–30</td>
+<td>identical</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>AUDIT "&gt; 8", p. 3</td>
+<td>81.8%</td>
+<td>&gt; 8: 75/99 = 75.8%; ≥ 8: 81/99 = 81.8%</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Table 2, p. 5</td>
+<td>4 cell and 4 marginal means (SD)</td>
+<td>all reproduce</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Target, p. 5</td>
+<td>F = 18.00, CI .08–.23</td>
+<td>18.00 with full-precision cells and 2-dp recoded values (sheet cells 18.04); .084–.230</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Presence, p. 5</td>
+<td>F = 263.16, CI .85–1.09</td>
+<td>263.16 by the same route (sheet cells 263.47); .854–1.093</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>d_z, pp. 1, 5</td>
+<td>.41, 1.64</td>
+<td>.43, 1.63. Using the printed means/SDs and observed r gives .407 and 1.637</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Interaction, p. 5</td>
+<td>P &gt; .05</td>
+<td>F = 1.99, p = .161</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Absent alcohol vs non-alcohol, p. 5</td>
+<td>P &lt; .01</td>
+<td>t = 2.59, p = .011</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>One-sample tests on AB variables, p. 5</td>
+<td>all P &lt; .001</td>
+<td>overall AB p = .00005, present AB p = .000003, absent AB p = .011. Which variables were tested is not stated</td>
+<td style="text-align: center;">⚠ if absent included</td>
+</tr>
+<tr>
+<td>AUDIT → AB, pp. 1, 5</td>
+<td>β = .25, F = 6.47, p = .013</td>
+<td>.250, 6.47, .0126, R² = .0625</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>"R² = 0.06%", pp. 1, 5</td>
+<td>.06%</td>
+<td>6.25%</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Table 3 coefficients, p. 7</td>
+<td>b, SE, CI, β</td>
+<td>reproduce under workbook labels, except the Step 2 AUDIT upper limit (.30; recomputed .026) and Coping β (−.20; −.19)</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Table 3 "ΔR²"</td>
+<td>.06, .06, .09</td>
+<td>ΔR² .0625, .0118, .0703. Total R² .0625, .0743, .1446; adjusted .053, .055, .089</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Table 4, p. 8</td>
+<td>21 correlations</td>
+<td>20/21 with stored AB. Coping–AB is −.096 (printed −.09); unrounded AB gives −.094</td>
+<td style="text-align: center;">≈</td>
+</tr>
+<tr>
+<td>"4–5% of variance", pp. 5, 7</td>
+<td>AUDIT, ACQ, Social</td>
+<td>R² 6.3, 4.8, 7.2%; adjusted 5.3, 3.9, 6.2%</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>VIF &lt; 1.50, p. 5</td>
+<td>all</td>
+<td>final step: AUDIT 1.71, ACQ 1.57, sheet Conformity 1.58</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Predictors and outcome normal, p. 5</td>
+<td>met</td>
+<td>Shapiro p: AUDIT .007, ACQ .064, four motives ≤ .0002, AB .59, model residuals .94. Criterion not stated; OLS concerns residuals</td>
+<td style="text-align: center;">≈</td>
+</tr>
+<tr>
+<td>DMQ subscale range, p. 4</td>
+<td>3–15</td>
+<td>3–15 is a sum; the workbook holds means on 1–5</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>VCS accuracy, p. 4</td>
+<td>&gt; 95%</td>
+<td>94.94%</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+<tr>
+<td>Questionnaire α, p. 4</td>
+<td>.78, .85, .81, .85, .83, .70, .77</td>
+<td>.783, .847, .809, .846, .834, .696, .768</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>VCS α, Table 1, p. 5</td>
+<td>.79, .97, .82, .97</td>
+<td>.790 (n = 33), .967 (53), .822 (<strong>7</strong>), .965 (51)</td>
+<td style="text-align: center;">✅/≈</td>
+</tr>
+<tr>
+<td>S1 ANOVA</td>
+<td>F = 11.20, 200.29; p = .001, &lt; .001</td>
+<td>11.20, 200.29; p = .0011, &lt; .001 (cells rounded to 2 dp, no recoding)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>S2 comparisons</td>
+<td>9/13 = 69%</td>
+<td>Feldt test, n = 33, F(32, n₂ − 1): 12/13 shadings. Stroop 1a is borderline (p = .049; simulated ≈ .057). Reversed df give p = .079 and 13/13</td>
+<td style="text-align: center;">≈</td>
+</tr>
+<tr>
+<td>S2 Stroop "67%"</td>
+<td>3 studies</td>
+<td>3/6 = 50%</td>
+<td style="text-align: center;">⚠</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Findings</h2>
+<p><strong>ADV-001 (P1) Coping and Conformity are swapped.</strong> Workbook labels contradict the deposited questionnaire in 99/99 rows per scale. Tables 3 and 4 inherit the swap; the p. 4 alphas do not. True Coping–AUDIT r is .49 and Conformity–AUDIT .19; printed the other way round. In Step 3 the −.19 coefficient (p = .062) belongs to Conformity. The block test and Social coefficient are unaffected. <em>Fix:</em> relabel <code>Analysis Data</code> J:K and both tables.</p>
+<p><strong>ADV-002 (P2) Block order dominates the AB score.</strong> Order was counterbalanced (p. 4) but no reported model includes it.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Order (analysed sample)</th>
+<th style="text-align: right;">n</th>
+<th>Mean AB, s [95% CI]</th>
+<th style="text-align: right;">Share AB &gt; 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alcohol first (<code>CB</code> 1)</td>
+<td style="text-align: right;">46</td>
+<td>−.065 [−.155, .025]</td>
+<td style="text-align: right;">37%</td>
+</tr>
+<tr>
+<td>Non-alcohol first (<code>CB</code> 2)</td>
+<td style="text-align: right;">53</td>
+<td>+.350 [.266, .434]</td>
+<td style="text-align: right;">89%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Order effect t(97) = 6.77, p = 1.0 × 10⁻⁹, R² = .32. It holds for target-present trials (−.06 vs +.40), target-absent trials (−.08 vs +.30), median RT (+.04 vs +.24) and mean log RT. The last block is fastest in both orders (2.20 and 2.23 s), consistent with practice. Beer and lemonade always occupy the first and last positions. <em>Exploratory adjustment:</em> weighting the orders equally gives a target effect of .142 s, F(1,97) = 21.5, so the group effect survives. AUDIT, adjusted for order: b = .0148 vs .0159, p = .005 vs .013 (R gives the same); AUDIT × order p = .63. The implication concerns the AB score as an individual measure: much of it reflects assigned order. <em>Fix:</em> include order; report AB by order.</p>
+<p><strong>ADV-003 (P2) Exclusion rule and S1 robustness claim.</strong> The article (p. 3), S1 and the <code>Exclusions</code> sheet describe under 50% accuracy on the task. The 27 are exactly those under 50% in <em>any one</em> of eight 16-trial cells. Overall accuracy is under 50% for 7; the other 20 range from 57.0% to 87.5%. Fifteen of the 27 fail only in their first block and 16 fail only in absent cells. Of 743 wrong absent responses in this group, 61% lie within 30 px of screen centre, which would fit a misunderstood click rule.
+S1 says the exclusions do not alter the findings. Its F(1,121) implies N = 122. These are exactly the 122 people with overall accuracy ≥ 50%: the other 7 have an empty absent composite. S1 reports main effects only. In that sample:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Sample (<strong>exploratory</strong>)</th>
+<th>AUDIT → AB, as in S1 (no recoding)</th>
+<th>With the preregistered 3-SD recode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>122 (S1)</td>
+<td>b = .0072, p = .330</td>
+<td>b = .0126, p = .044</td>
+</tr>
+<tr>
+<td>119 (S1 minus 3 AUDIT exclusions)</td>
+<td>b = .0087, p = .264</td>
+<td>b = .0147, p = .026</td>
+</tr>
+<tr>
+<td>110 (all eight cells present)</td>
+<td>b = .0106, p = .103</td>
+<td>b = .0101, p = .115</td>
+</tr>
+<tr>
+<td>107 (110 minus the AUDIT exclusions in it)</td>
+<td>b = .0130, p = .061</td>
+<td>b = .0132, p = .058</td>
+</tr>
+<tr>
+<td>99 (published)</td>
+<td>b = .0157, p = .013</td>
+<td>b = .0159, p = .013</td>
+</tr>
+</tbody>
+</table></div>
+<p>The slope stays positive throughout. Its significance depends on undocumented handling. Adding order gives p = .596 (122, unrecoded) to .032 (119, recoded). The Target × Presence interaction, inconclusive in the article, has p = .023 in S1's sample (.041 recoded). <em>Limit:</em> re-admitted cells can rest on few correct trials, so these samples are noisier and some exclusion is defensible. <em>Fix:</em> state the minimum-cell rule; report AUDIT and the interaction without exclusions.</p>
+<p><strong>ADV-004 (P2) Reliability claim.</strong> Each Table 1 α keeps only people correct on all 32 trials of a cell: 33, 53, 7 and 51 of 99. The article says nothing of this; S2 mentions only n = 33. Non-alcoholic-present α (.82) rests on seven people. The values describe raw RT, where general speed dominates (split-half of overall mean RT .97). The score used in the regression is a difference. <em>Exploratory:</em> its Spearman–Brown split-half is .71 (500 random halves within person × block × presence, correct trials, seed 20261203; 2.5–97.5% of splits .60–.79), and .57 (.41–.69) after removing the order means. "Excellent reliability (α &gt; .79)" (p. 1) therefore does not describe the AB score. The range is across random splits, not a sampling CI. <em>Fix:</em> report listwise n and AB-score reliability.</p>
+<p><strong>ADV-005 (P2) Table 3.</strong> The "ΔR²" figures are not increments (see above). Step 2 AUDIT upper limit should be .03. Social motives at Step 3 have b = .108, p = .040, and the printed CI (.005, .21) excludes zero. "Did not explain any unique variance" (p. 7) holds for the four-motive block (p = .119), not that term.</p>
+<p><strong>ADV-006 (P2) Effect sizes and thresholds.</strong> d_z .41/1.64 conflict with the printed Fs (√(F/99) = .43/1.63); the absent contrast is p = .011, not &lt; .01. VIF and accuracy bounds are exceeded or missed as tabled.</p>
+<p><strong>ADV-007 (P2) Explained variance.</strong> "R² = 0.06%" is a proportion printed as a percentage; "4–5%" does not fit AUDIT or Social. AUDIT operator should be ≥ 8.</p>
+<p><strong>ADV-008 (P2) Task description.</strong> (a) Trial order is described as randomised within blocks (p. 3). Across 129 people there are only three full stimulus sequences, shared by 114, 12 and 3 (87, 10 and 2 of the 99). Where the presented pictures were saved (last block), they match in 129/129. A default random seed is a likely explanation, not established. (b) Targets are said to appear eight times per row (p. 4). Present targets per row are 10, 11, 4, 7 for alcohol and the same for non-alcohol. Positions do match exactly within beer/lemonade and wine/cola, so (b) creates no location confound.</p>
+<p><strong>ADV-009 (P2) No analysis code or response key deposited.</strong> Reconstruction was possible only by inference.</p>
+<p><strong>ADV-010 (P3)</strong> S2 Stroop share is 50%, not 67%. One comparator (Ataya Study 4a, α = .98) is significantly <em>higher</em> than the VCS value used, which the "superior to other paradigms" claim (p. 1) omits. <strong>ADV-011 (P3)</strong> "± 60" (p. 5) should be ± .60. <strong>ADV-012 (P3)</strong> Review participant identifier disclosure before reusing the deposit.</p>
+<h2>Runbook failure modes</h2>
+<p>Label swap: found (ADV-001). Semantic model error: AB is built as described but omits order (ADV-002); d_z inputs (ADV-006). Stale artefacts: none established. Non-reproduced values: each has a method and gap above.
+Preregistration: the DMQ total was planned; AUDIT, ACQ and DMQ mean entered together give AUDIT p = .111, ACQ .258, DMQ .764 (model p = .059). One person is an outlier on three RT cells; whether the multivariate rule applies is ambiguous. Without them: target F = 16.69, AUDIT p = .017.</p>
+<h2>Comparison with the primary reports (opened after findings were frozen)</h2>
+<p>The earlier audit's script names were visible, and its 37 scripts were run, before the freeze; their output was compared by hash, not read.</p>
+<p><strong>Canonical report (DeepSeek, 3 Dec 2026)</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Evidence against it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§1, §4.1: block order identical for all 129</td>
+<td><code>block</code> is [1,2,3,4] for 64 and [4,3,2,1] for 65. This hides ADV-002.</td>
+</tr>
+<tr>
+<td>§4.5, D7: Table 1 reliability not reproducible</td>
+<td>Under listwise deletion three α round to the printed value and the fourth is .965 vs .97. Ignoring <code>block</code> in an all-trials α gives .863/.905/.892/.926, close to the report's .868/.905/.895/.926: a likely cause.</td>
+</tr>
+<tr>
+<td>§4.4: present accuracy not recoverable</td>
+<td>The modal-box key recovers every present-accuracy cell.</td>
+</tr>
+<tr>
+<td>§4.1 "No label swap found"; §2 rows 7–8</td>
+<td>Holds for RT only; the DMQ swap (ADV-001) is missed.</td>
+</tr>
+<tr>
+<td>§3.2: <code>AnovaRM</code> gives wrong F (.33, 3.29)</td>
+<td>Run on the long-format data it gives 18.04, 263.47, 1.99, identical to paired t².</td>
+</tr>
+<tr>
+<td>§3.6: all one-sample tests p &lt; .001</td>
+<td>True for overall and present AB. If the set includes absent AB it is not: p = .011, a value the same section reports.</td>
+</tr>
+<tr>
+<td>D2: d_z gap due to unrounded data</td>
+<td>F = 18.00 fixes d_z at .426; rounding the raw data cannot give .41.</td>
+</tr>
+<tr>
+<td>§4.3, D6: 20 exclusions range .57–.98, "no documented reason"</td>
+<td>Range is .570–.875; the 27 fit the minimum-cell rule exactly. The .98 occurs among the AUDIT exclusions.</td>
+</tr>
+<tr>
+<td>Header: pages 1471–1480</td>
+<td>115(9), 1650–1659.</td>
+</tr>
+<tr>
+<td>§3.4 "all 21 to 2 dp"</td>
+<td>Coping–AB is −.096 with stored AB.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Codex report.</strong> Accurate on the chain, the swap, the minimum-cell rule and the listwise ns. Errors and limits: ADV-008 is partly a false positive, since S1 prints p = .001, not p &lt; .001, for F = 11.20 (the S2 half stands). It notes both block orders, but neither report nor logs model them. It reproduces S1's ANOVA. Its log contains the N = 122 interaction (p = .023) but the report does not discuss it; neither shows AUDIT → AB in that sample or notes that it is the ≥ 50% sample. The 13/13 S2 match is reported without df. ADV-007 treats reliability as documentation only and says prediction results stay intact, without testing the AB score.</p>
+<p><strong>What this run did differently.</strong> Modelled order; tested S1's unreported outcomes; estimated AB-score reliability; traced the sequences and target rows; tested the earlier reports' disputed statements.</p>
+<h2>Not checked / limits</h2>
+<p>ω coefficients, Figure 2 and the G<em>Power calculation were not recomputed; the Codex report covers them. Historical alphas cited in S2 were taken as given, and I did not verify whether they describe RTs or difference scores. Author MATLAB was not available. The box key is inferred from responses. No claim-by-claim preregistration audit or full PII sweep. Licence terms were not re-verified.
+</em><em>Archived scripts:</em><em> 37 archived Python scripts re-run on copies; all 37 outputs byte-identical to the earlier logs.
+</em><em>Artefacts</em>* (local working folder): <code>CLAIMS_AND_CONVENTIONS.md</code>, <code>INDEPENDENT_FINDINGS_FROZEN.md</code> (written before opening earlier reports), <code>a0–a18.py</code>, <code>cross.R</code>, <code>logs/</code>. Participant-level intermediates stay local and are not for release.</p>
+</main>
+<footer><div class="frame"><a href="https://www.replicationresearch.org/reprohack/">ReproHack Münster</a></div></footer>
+</body>
+</html>

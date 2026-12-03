@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiss and Linnell (2024) · Claude Opus 5.5</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="frame"><a class="wordmark" href="../../#kiss-linnell-2024">ReproAI Comparisons</a>
+<p class="lead">Claude Opus 5.5</p></div></header>
+<main id="content" class="frame report">
+<h1>Kiss and Linnell (2024): independent reproducibility check</h1>
+<p><strong>Article:</strong> <a href="https://doi.org/10.1038/s41598-024-60218-z"><em>The role of mood and arousal in the effect of background music…</em>, Scientific Reports 14, 9485</a>
+<strong>Engine:</strong> Claude Opus 5.5 (<code>claude-opus-5-5</code>). <strong>Rules:</strong> <code>REPRO_STANDARDS.md</code>. <strong>Date:</strong> 3 December 2026
+<strong>Mode:</strong> reimplementation from raw data; there is no author code to run. R 4.6.1 (lme4 2.1.0, lmerTest 3.2.1, nlme 3.1.172); Python (pandas 3.0.3, numpy 2.5.1, scipy 1.18.1, statsmodels 0.15.0).
+<strong>Independence:</strong> my findings were frozen in <code>independent_findings_frozen.md</code> before I opened the primary (canonical) report or the Codex report. Prepared Codex inputs (workbooks, text) were reused; the article text I extracted was byte-identical to theirs.</p>
+<h2>Verdict</h2>
+<p>Most printed point estimates reproduce or come close (tables below). Once each person's observations are kept together, music effects on mind-wandering, mood and arousal hold in both experiments, and fewer false alarms hold in Experiment 2. <strong>Faster reaction times do not hold in either experiment</strong> (participant means: −7.3 ms, 95% CI [−37.8, 23.1], <em>p</em> = .63; −7.5 ms [−30.7, 15.7], <em>p</em> = .52). More task focus is supported only in Experiment 2 (<em>p</em> = .033 to .041 across tests). More external distraction is supported only in Experiment 1 on participant means (<em>p</em> = .024), and depends on the specification (<em>p</em> = .015 to .070 in slope models).</p>
+<p>Two printed analyses were recovered to three decimals, and both differ from their description. (1) Every attentional-state contrast for mood, arousal and RT is pooled OLS, not a mixed model with participant effects. (2) The Experiment 1 state–RT contrast includes 182 correctly withheld no-go trials entered as <strong>0 ms</strong>, despite the stated 100 ms floor. Neither reverses its conclusion.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Scope and source identity</h2>
+<ul>
+<li>The four OSF workbooks match the repository SHA-256 values. No analysis script or PROCESS syntax is deposited, and the OSF metadata record no licence.</li>
+<li>The <a href="https://doi.org/10.1038/s41598-024-61470-z">correction</a> (13 May 2024; read at source) changes only the Reference 77 URL and the acknowledgements. No statistic is affected.</li>
+</ul>
+<h2>Mapping and flags</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Exp. 1</th>
+<th style="text-align: right;">Exp. 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participants; trial rows</td>
+<td style="text-align: right;">106; 36,040</td>
+<td style="text-align: right;">77; 26,180</td>
+</tr>
+<tr>
+<td>Probes, 30 per person-condition, 6 per block</td>
+<td style="text-align: right;">6,360</td>
+<td style="text-align: right;">4,620</td>
+</tr>
+<tr>
+<td>No-go trials, 3 per block</td>
+<td style="text-align: right;">3,180</td>
+<td style="text-align: right;">2,310</td>
+</tr>
+<tr>
+<td>Music-first / absent-first; file order agrees with the order flag</td>
+<td style="text-align: right;">51 / 55; all</td>
+<td style="text-align: right;">38 / 39; all</td>
+</tr>
+<tr>
+<td>RT &lt;100 / &gt;5,000 ms, go trials</td>
+<td style="text-align: right;">159 / 101</td>
+<td style="text-align: right;">60 / 13</td>
+</tr>
+<tr>
+<td>RT &lt;100 / &gt;5,000 ms, all recorded</td>
+<td style="text-align: right;">167 / 101</td>
+<td style="text-align: right;">64 / 13</td>
+</tr>
+<tr>
+<td>Probe rows on no-go trials (of which withheld)</td>
+<td style="text-align: right;">581 (182)</td>
+<td style="text-align: right;">420 (127)</td>
+</tr>
+</tbody>
+</table></div>
+<p>RT is stored in <strong>seconds</strong>. Blank RT occurs only on no-go trials (929; 720), so a recorded no-go RT is a false alarm. False-alarm rates are about 66–71%. No duplicated RT blocks were found; one 30-probe response sequence repeats in E2, and both copies are constant responses. Mapping is supported by the coding sheets and by file order; no independent randomiser or survey export exists. The smallest gap between no-go trials is 5 positions (252 and 174 cases), i.e. four intervening go trials, against "at least five" (p. 6). I did not examine Qualtrics data or exclusions before deposit.</p>
+<h2>Printed versus refitted music effects</h2>
+<p>Random-intercept refits (absent − present; <code>glmer</code>/<code>lmer</code> with participant intercept; go-only for RT). Binary rows are log odds. SEs for the printed mixed models are not matched.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>E1 printed (SE)</th>
+<th>E1 refit (SE)</th>
+<th>E2 printed (SE)</th>
+<th>E2 refit (SE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task focus</td>
+<td>−0.181 (.064)</td>
+<td>−0.194 (.058)</td>
+<td>−0.382 (.078)</td>
+<td>−0.406 (.070)</td>
+</tr>
+<tr>
+<td>Mind-wandering</td>
+<td>0.437 (.066)</td>
+<td>0.408 (.064)</td>
+<td>0.741 (.085)</td>
+<td>0.740 (.081)</td>
+</tr>
+<tr>
+<td>External distraction</td>
+<td>−0.454 (.077)</td>
+<td>−0.441 (.077)</td>
+<td>−0.278 (.087)</td>
+<td>−0.273 (.082)</td>
+</tr>
+<tr>
+<td>Mind-blanking</td>
+<td>0.464 (.101)</td>
+<td>0.499 (.128)</td>
+<td><em>p</em> = .397</td>
+<td>0.143 (.138), <em>p</em> = .300</td>
+</tr>
+<tr>
+<td>False alarm</td>
+<td><em>p</em> = .726</td>
+<td>−0.026 (.086), <em>p</em> = .763</td>
+<td><strong>−0.270</strong> (.093)</td>
+<td><strong>+0.272</strong> (.097)</td>
+</tr>
+<tr>
+<td>RT, ms</td>
+<td>7.785 (3.928)</td>
+<td>7.571 (3.147)</td>
+<td>8.100 (3.733)</td>
+<td>7.455 (3.146)</td>
+</tr>
+<tr>
+<td>Mood</td>
+<td>−0.476 (.028)</td>
+<td>−0.476 (.018)</td>
+<td>−0.435 (.031)</td>
+<td>−0.415 (.020)</td>
+</tr>
+<tr>
+<td>Arousal</td>
+<td>−0.174 (.026)</td>
+<td>−0.185 (.020)</td>
+<td>−0.200 (.032)</td>
+<td>−0.201 (.023)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The E2 false-alarm coefficient has the opposite sign to the other absent-minus-present coefficients; it matches a model of correct withholding.</p>
+<h2>What the paper's numbers actually are</h2>
+<p><strong>State contrasts (pp. 10–13).</strong> OLS on pooled probes (SEs assuming independent rows, df = <em>N</em> − 4) returns the printed <em>b</em>, SE and <em>t</em> (largest deviation 0.001):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Contrast</th>
+<th>Printed</th>
+<th>Pooled OLS</th>
+<th>Participant random intercept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 mood, MW−TF</td>
+<td>−0.496, SE 0.030, t(6356) −16.569</td>
+<td>−0.496, 0.030, −16.569</td>
+<td>−0.295, t −11.38</td>
+</tr>
+<tr>
+<td>E1 arousal, MW−TF</td>
+<td>−1.131, 0.029, −38.681</td>
+<td>−1.131, 0.029, −38.681</td>
+<td>−0.871, t −35.27</td>
+</tr>
+<tr>
+<td>E2 mood, MW−TF</td>
+<td>−0.535, 0.031, −17.404</td>
+<td>−0.535, 0.031, −17.404</td>
+<td>−0.388, t −13.54</td>
+</tr>
+<tr>
+<td>E2 RT, MW−TF (go only, <em>n</em> = 4,184)</td>
+<td>96.147, 10.026, t(4180) 9.590</td>
+<td>96.147, 10.026, 9.590</td>
+<td>85.0, t 7.98</td>
+</tr>
+<tr>
+<td>E2 RT, ED−TF</td>
+<td>77.100, 10.951, 7.040</td>
+<td>77.099, 10.951, 7.040</td>
+<td>73.0, t 6.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>The random-intercept fits keep direction and significance; the mind-wandering mood contrast shrinks by 41% (E1) and 27% (E2).</p>
+<p><strong>Experiment 1 state–RT (p. 10).</strong> Printed df 6301 implies <em>N</em> = 6,305. There are only 6,178 probe rows with any recorded RT. Keeping valid recorded RTs <em>plus the 182 withheld no-go rows set to 0 ms</em> gives 6,305 exactly (6,360 − 55 out-of-range), and reproduces <em>b</em> = 48.328 (SE 9.937, <em>t</em> 4.863) and 81.090 (19.853, 4.084) exactly. <em>b</em> moves 0.0124 per ms of imputed value, so the printed 48.328 pins the value to within about 0.04 ms of zero. E1 also includes false-alarm RTs; E2 does not. Go-only pooled estimates are 41.4 and 86.9. With participant intercepts: 62.4, 113.7, and 49.6 for external distraction (<em>t</em> 4.12). The Discussion (p. 15) says both experiments show faster task focus than external distraction, though E1 Results do not report that contrast; the pooled model gives <em>t</em> = 1.04 (go-only) or 1.51 (zero-coded).</p>
+<p><strong>Probe models (pp. 9–10).</strong> df 6358 and 4618 are <em>N</em> − 2, which leaves no parameter for the time-on-task covariate stated on p. 8. Refit with time-on-task: negligible change. Coefficients are log odds (GLMM), not linear.</p>
+<p><strong>Mediation, point estimates</strong>, PROCESS-style products (music present = 1).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th style="text-align: right;">Printed</th>
+<th style="text-align: right;">Recomputed</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 mood→"MW vs TF"</td>
+<td style="text-align: right;">.153 [.125, .184]</td>
+<td style="text-align: right;">.178 (TF/MW) / <strong>.153 [.124, .184]</strong> (MW vs all, <em>n</em> = 6,360)</td>
+<td>printed = MW vs <strong>all other</strong> states</td>
+</tr>
+<tr>
+<td>E1 arousal→ same</td>
+<td style="text-align: right;">.126</td>
+<td style="text-align: right;">.192 / <strong>.126</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>E1 mood→arousal→ same</td>
+<td style="text-align: right;">.229 [.199, .262]</td>
+<td style="text-align: right;">.319 / <strong>.229 [.198, .261]</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>E1 arousal→mood→ same</td>
+<td style="text-align: right;">−.029 [−.043, −.016]</td>
+<td style="text-align: right;"><strong>−.0285 [−.043, −.016]</strong> / −.012</td>
+<td>this one is TF vs MW (<em>n</em> = 5,064)</td>
+</tr>
+<tr>
+<td>E1 MW vs ED (mood; arousal; serial)</td>
+<td style="text-align: right;">.064; .018; .041</td>
+<td style="text-align: right;">.0635; .0178; .0405</td>
+<td>exact</td>
+</tr>
+<tr>
+<td>E2 TF/MW (3 paths); E2 ED/MW (3)</td>
+<td style="text-align: right;">.293, .367, .429; .138, .173, .156</td>
+<td style="text-align: right;">exact to 3 dp</td>
+<td></td>
+</tr>
+<tr>
+<td>E1 mood→RT; serial</td>
+<td style="text-align: right;">−10.297; −8.420</td>
+<td style="text-align: right;"><strong>−10.297; −8.420</strong> (go-only, <em>n</em> = 5,724)</td>
+<td>exact to 3 dp</td>
+</tr>
+<tr>
+<td>E1 arousal→RT</td>
+<td style="text-align: right;"><strong>+0.153</strong> [−7.738, −3.230]</td>
+<td style="text-align: right;"><strong>−5.297</strong> [−7.69, −3.18]</td>
+<td>0.153 is the p. 12 mood→MW/TF value</td>
+</tr>
+<tr>
+<td>E2 mood→RT; arousal; serial</td>
+<td style="text-align: right;">−13.335; −8.699; −9.738</td>
+<td style="text-align: right;"><strong>−13.335; −8.699; −9.738</strong> (go-only, <em>n</em> = 4,184)</td>
+<td>exact to 3 dp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across three seeds at 5,000 draws, the E1 interval limits checked moved by ≤ 0.004 for serial and mood paths and ≤ 0.008 overall. So the E1 mediations use 5,724 valid go probes, whereas the E1 state–RT table uses 6,305 zero-coded rows.</p>
+<h2>Independent sensitivity: the substantive claims</h2>
+<p>Participant-mean paired tests, music minus no music. Period-adjusted crossover estimates and 20,000-draw rerandomisation <em>p</em> values (complete re-allocation of the observed 51/55 and 38/39 split) agree.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>E1 diff, <em>p</em></th>
+<th>E2 diff, <em>p</em></th>
+<th>Printed claim (both experiments unless noted)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mind-wandering</td>
+<td>−.064, .014</td>
+<td>−.102, .0006</td>
+<td>down: <strong>supported</strong></td>
+</tr>
+<tr>
+<td>Task focus</td>
+<td>+.036, .193</td>
+<td>+.073, .033</td>
+<td>up: E2 only</td>
+</tr>
+<tr>
+<td>External distraction</td>
+<td>+.048, .024</td>
+<td>+.036, .182</td>
+<td>up: E1 only</td>
+</tr>
+<tr>
+<td>Mind-blanking</td>
+<td>−.020, .099</td>
+<td>−.007, .632</td>
+<td>down in E1 only</td>
+</tr>
+<tr>
+<td>RT, ms</td>
+<td>−7.3 [−37.8, 23.1], .635</td>
+<td>−7.5 [−30.7, 15.7], .521</td>
+<td>faster: <strong>not supported</strong></td>
+</tr>
+<tr>
+<td>log RT; median RT</td>
+<td><em>p</em> .761; .514</td>
+<td><em>p</em> .487; .517</td>
+<td></td>
+</tr>
+<tr>
+<td>False alarms</td>
+<td>+.004, .802</td>
+<td>−.050 [−.091, −.009], .018</td>
+<td>E2 fewer: <strong>supported</strong></td>
+</tr>
+<tr>
+<td>Mood; arousal</td>
+<td>+.476 <em>p</em> &lt;.001; +.185 <em>p</em> .006</td>
+<td>+.415 <em>p</em> &lt;.001; +.201 <em>p</em> .003</td>
+<td>up: <strong>supported</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding a participant music slope and period and time-on-task to the RT model gives <em>t</em> = 0.52 (<em>p</em> = .61) and 0.69 (<em>p</em> = .49); trial-level random-intercept <em>p</em> values are .016 and .018. In logistic models with correlated slopes, period and time-on-task: task focus <em>p</em> = .106, .041; mind-wandering <em>p</em> = .0001, .0003; external distraction <em>p</em> = .070, .59; mind-blanking <em>p</em> = .023, .12. E1 external distraction (.070 with a correlated slope, .015 uncorrelated, .024 participant means) and E1 mind-blanking (.023 slope model, .099 paired) depend on the specification.</p>
+<p><strong>Mediation, resampling participants (2,000 draws; 5,000 for E1 TF/MW).</strong> TF/MW intervals exclude zero for mood, arousal and mood→arousal (E1 .178 [.097, .276], .192 [.042, .342], .319 [.185, .474]; E2 .293 [.157, .467], .367 [.137, .653], .429 [.234, .701]). <strong>E1 MW/ED all include zero:</strong> mood [−.064, .190], arousal [−.010, .070], serial [−.036, .129]. E1 mood→RT includes zero [−29.2, 3.6]. E2 MW/ED mood includes zero [−.004, .312]; arousal and serial exclude it. E1 and E2 arousal→RT and serial→RT exclude zero, but the RT total effect does not (above).</p>
+<p><strong>Two-condition within-participant mediation (exploratory; difference scores, 10,000 draws).</strong> It uses no pooled rows. Joint indirect effect on all-go RT: −2.0 ms [−23.8, 18.8] and −1.8 [−14.9, 12.6]. E1 serial mood→arousal is nominally negative, −14.9 [−38.7, −0.4]; E2 is −0.3 [−6.5, 8.7]. On probe RT, E2 joint is −19.5 [−36.1, −4.4]. For P(TF) − P(MW), arousal alone (.075 [.019, .148]; .097 [.030, .183]) and mood→arousal (.095 [.050, .152]; .104 [.043, .173]) exclude zero in both, while joint indirect effects do not (.020 [−.053, .106]; .067 [−.006, .159]).</p>
+<p><strong>Order of mediators.</strong> "Effects of mood precede those of arousal" (p. 16) is not identified. Both orders use the same outcome regression and have identical total indirect and direct effects. The arousal→mood path is near zero because mood has little partial association with the outcome after arousal (E1 TF/MW is negative). Arousal (p. 6) and mood (p. 7) are rated after the state report on the same probe, and RT precedes all three. Product-of-coefficients intervals do not identify causal mediation.</p>
+<h2>Findings</h2>
+<p><strong>P1-1 (sensitivity result, not a failure to reproduce the printed numbers). RT benefit and several state effects depend on how repeated observations are modelled.</strong> Random-intercept models give <em>p</em> = .016 and .018 for RT; participant slopes and paired tests do not support it. Affects the Abstract ("in both experiments music also led to faster reaction times") and the p. 16 summary. <em>Fix:</em> random music slopes or paired tests; restate RT and E1 task focus / E2 external distraction as unsupported.</p>
+<p><strong>P2-8. State contrasts are pooled OLS, not the described mixed models.</strong> Exact <em>b</em>, SE, <em>t</em> and df. Conclusions hold with random intercepts and most effects shrink, so this is a misdescribed method (P2). <em>Fix:</em> refit, relabel.</p>
+<p><strong>P2-1. E1 state–RT includes 182 zero-coded withheld no-go trials.</strong> Contradicts the exclusion rule on p. 10. <em>Fix:</em> go-only refit.</p>
+<p><strong>P2-2. Three E1 "MW vs TF" indirect effects are MW vs all others.</strong> A fourth in the same set is TF vs MW.</p>
+<p><strong>P2-3. Two impossible SDs (p. 4).</strong> On the stated bounded scales the largest possible sample SD is √[(M−min)(max−M)·n/(n−1)]: E1 liking <em>M</em> = 4.860 (1–5) allows .739, printed .908; E1 lyricalness <em>M</em> = 0.849 (0–1) allows .360, printed .722. The other six bounded-scale SDs I checked are possible.</p>
+<p><strong>P2-4. E1 arousal→RT printed +0.153 outside its interval;</strong> recomputed −5.297.</p>
+<p><strong>P2-5. RT exclusion count 1,084 vs 345 (333 go-only).</strong> A logged scan of 1,344 combinations (four row scopes, blanks kept or set to 0, seven floors 0–300 ms, eight ceilings 1–10 s, each experiment and both) has no exact hit; the nearest is 1,093 under a rule unlike the paper's. Near misses: 1,088 (E1 929 blanks + 159 go RTs &lt;100 ms) and 1,072 (636 + 436 probe rows that do not enter the go-only RT mediations).</p>
+<p><strong>P2-6. Continuous-model SE/df (pp. 10–12) not reproduced.</strong> Tried pooled, random intercept, slopes, time-on-task, AR(1) alone and intercept+AR(1). Closest for RT: intercept + AR(1) go-only, 7.437 (SE 3.851) against 7.785 (3.928); 7.451 (3.704) against 8.100 (3.733). Mood/arousal SEs were not matched, and E1 arousal and E2 mood <em>b</em> differ by .011 and .020. Judgment: undocumented specification.</p>
+<p><strong>P2-7. Music-track workbooks cover 41 and 20 participants</strong> (40 and 16 of these numbers also occur as raw-data IDs; I did not confirm the two files share an ID scheme), against 104 and 70 in Figs 1–2. Deposited tempo 115.6 (SD 10.5) and 124.4 (17.7) vs printed 116.5 (14.1) and 117.6 (28.9), so stimulus descriptives cannot be rechecked. The deposit may be partial.</p>
+<p><strong>P3-1.</strong> E2 false-alarm SDs are swapped (.473 present, .452 absent). <strong>P3-2.</strong> Time-on-task covariate absent from the probe df. <strong>P3-3.</strong> False-alarm df 2306 vs 2,310 rows; 2,308 residual df expected. <strong>P3-4.</strong> E2 playlist-use answers total 74 of 77 (p. 4).</p>
+<h2>Primary report: errors and limits found after the independent pass</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Primary report (2026-11-25, re-verified 12-01)</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limitation (overstatement)</td>
+<td>Bottom line: "direction and statistical significance of every headline result reproduce" (l. 24); "conclusions stand" (l. 153)</td>
+<td>True only under the paper's independence model. RT is unsupported by paired, crossover, rerandomisation and slope tests in both; E1 TF and E2 ED also fail. Its own ADV-008 already shows a cluster interval including 0</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>"Decreases … mind-blanking … in both experiments" (l. 24, 221)</td>
+<td>Article p. 10: E2 <em>p</em> = .397; paired <em>p</em> = .63</td>
+</tr>
+<tr>
+<td>Error (E1 81.9 tick, wrong rows) / limitation</td>
+<td>State–RT rows graded ≈/✅ (l. 92–98: 43.0 vs 48.328; 81.9 vs 81.090; 92.4 vs 96.147)</td>
+<td>Pooled means over the wrong rows. E2 is exact on go-only; E1 is exact with zeros, which the report missed. The 81.9 tick is not identical at printed precision</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>State contrasts listed as descriptive "raw differences match"</td>
+<td>Missed that the matched quantity is the <em>whole model</em>: identical SE, <em>t</em> and df = pooled OLS</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>ADV-003: "threshold is applied identically"; go-only 337</td>
+<td>E1 uses 6,305 zero-coded rows for states and 5,724 for mediation. Go-only is 333, since E2 has 4 no-go RTs under 100 ms and E1 has 8</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>RT mediation ≈: −10.14, −5.26, −11.47, −7.38, "coding detail unspecified"; serial not run</td>
+<td>Go-only valid probes give −10.297, −5.297, −13.335, −8.699, and serial −8.420 and −9.738</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>ADV-002 "b exact" for E2 RT, 8.109 vs 8.100</td>
+<td>Not identical at printed precision; SE 3.020 vs 3.733</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>ADV-008 limited to mood→RT</td>
+<td>All paths re-bootstrapped: E1 MW/ED is 0-of-3 supported</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Cites "Kiss, A." (l. 9); mood→RT reported as −10.05 (l. 224) and −10.14 (l. 118)</td>
+<td>First author is Luca Kiss; the two values conflict</td>
+</tr>
+<tr>
+<td>Limitation</td>
+<td>Not examined: bounded-scale SDs, track-workbook coverage, time-on-task, mediator order, ED–TF Discussion claim</td>
+<td>Above</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What Opus did differently.</strong>
+1. Treated printed SE, <em>t</em> and df as evidence about the sample and model, which identified pooled OLS and the 6,305-row, zero-coded E1 sample; the primary report compared point estimates and left SE/df unresolved.
+2. Recomputed the RT mediations on go-only trials, matching all five correctly printed estimates to three decimals (E1 mood and serial; E2 mood, arousal and serial) and giving −5.297 for the misprint.
+3. Tested every music effect at participant level (paired, period-adjusted, rerandomisation, random slopes) and bootstrapped every mediation path by participant, not only mood→RT.
+4. Checked values outside the Results: bounded-scale SD limits, track-workbook coverage, df against the stated covariate, and mediator-order identifiability.</p>
+<p>Correct in the primary report, and independently confirmed: log-odds interpretation, E1 comparison mismatch, 345 vs 1,084 (except the go-only figure), swapped SDs, misprinted arousal→RT (right value about −5.3), correction scope.</p>
+<p><strong>Against the Codex check:</strong> its participant-level RT and bootstrap conclusions agree with mine (its scripts rerun on a copy gave byte-identical logs). Because it kept false-alarm RTs in "valid RT" it missed the exact go-only mediations and state contrasts, and called the state-model df unresolved. It found the swap of comparison and the misprint. It did not cover the zero-coding, impossible SDs, or tracks.</p>
+<h2>What this package already does right</h2>
+<p>Trial-level data with order, probes, ratings and RT are complete and consistent; hashes match; the article gives df and estimates that were precise enough to identify undocumented coding.</p>
+<h2>What this audit does not guarantee</h2>
+<ul>
+<li>Pre-deposit exclusions, recruitment, randomisation, music/noise delivery and Qualtrics variables could not be checked.</li>
+<li>SPSS was not run. Pooled OLS is the recovered quantity; I infer a mis-specified random term but cannot show how it arose.</li>
+<li>Participant-level tests trade trial information for validity; they support no-evidence, not equivalence, for RT (CIs admit about ±30 ms).</li>
+<li>Cluster bootstrap and difference-score mediation are exploratory; the primary (printed) analysis is unchanged above. Figures 3–4 were not digitised.</li>
+<li>Claims were inventoried across Results, Methods sample/stimulus values and Discussion; I did not itemise every background citation or recompute Methods Qualtrics values.</li>
+<li>P1/P2 grades are judgments of impact on conclusions.</li>
+</ul>
+<h2>Artifacts</h2>
+<p>Scripts (relative paths; run from this folder): <code>scripts/{prep,explore,rt,state_ols,paired,mediation,med2,med3,memore,tracks,scan1084}.py</code>, <code>scripts/{mixed,ar1,lme_ar1,sens}.R</code>. Logs of the same names are in <code>out/</code>. All logs are aggregate. Copied Codex scripts and rerun logs: <code>rerun/</code>.</p>
+</main>
+<footer><div class="frame"><a href="https://www.replicationresearch.org/reprohack/">ReproHack Münster</a></div></footer>
+</body>
+</html>

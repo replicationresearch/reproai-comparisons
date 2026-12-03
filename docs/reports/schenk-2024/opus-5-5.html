@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schenk, Müller and Keiser (2024) · Claude Opus 5.5</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="frame"><a class="wordmark" href="../../#schenk-2024">ReproAI Comparisons</a>
+<p class="lead">Claude Opus 5.5</p></div></header>
+<main id="content" class="frame report">
+<h1>Schenk, Müller and Keiser (2024): independent reproducibility check (Claude Opus 5.5)</h1>
+<p><strong>Article:</strong> <em>Social Status and the Moral Acceptance of Artificial Intelligence</em>, Sociological Science 11, 989–1016, <a href="https://doi.org/10.15195/v11.a36">doi:10.15195/v11.a36</a>
+<strong>Engine:</strong> Claude Opus 5.5, following Step 3 of the Initial Check runbook and REPRO_STANDARDS.md
+<strong>Audit date:</strong> 3 December 2026
+<strong>Mode:</strong> live run of the authors' unmodified script, Python recompute, exploratory sensitivity analyses
+<strong>Environment:</strong> macOS (arm64), R 4.6.1, mice 3.19.0, lme4 2.1.0, lmerTest 3.2-1, parameters 0.30.0, carEx 0.2-0 with car 3.1-2; Python with statsmodels 0.15.0. The paper used R 4.3.0 (p. 1002).</p>
+<h2>Bottom line</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0 blocker</th>
+<th style="text-align: right;">P1 high</th>
+<th style="text-align: right;">P2 medium</th>
+<th style="text-align: right;">P3 low</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>All main and appendix regression estimates reproduce, as do the two published post-hoc <em>F</em> tests and both AICs. The authors' script ran without edits, using the real <code>carEx</code> package.</p>
+<p>The pooled conclusions are robust: human agents are rated higher than AI, and organizational status has a positive effect across all agents. Three statements are weaker than the text suggests:
+- The AI-only status effect (H5) keeps its size, but its <em>p</em> value depends on whether ratings of the same vignette are treated as independent.
+- Two published M5 agent coefficients are evaluated at a status value that does not exist in the data.
+- "Who does the task" is not distinguishable from "how" in the authors' own model.</p>
+<h2>Release, terms and data trace</h2>
+<ul>
+<li><strong>Release:</strong> the live Zenodo API shows one version, 13850549 (revision 6, <a href="https://doi.org/10.5281/zenodo.13850549">record</a>). The archive is 501,944 bytes with MD5 <code>94a3888a9623abb08a4d728a110289fd</code> (SHA-256 under "Artifacts"). This matches the local copy.</li>
+<li><strong>Terms:</strong> the record grants CC BY-NC 4.0. The README and script header separately ask users not to use the code or data without the authors' explicit permission. These two statements conflict. This was a local, noncommercial check with no redistribution. No permission was sought, and the conflict should be noted for anyone planning wider reuse.</li>
+<li><strong>Primitive source:</strong> the package starts at a cleaned analysis file. There is no survey export, so the raw-to-clean mapping cannot be traced. Agent, situation and framing labels rest on the codebook and script. The one value check available holds: no human vignette has a serial number (0 of 945).</li>
+<li><strong>Label trap (➖, not a swap):</strong> the paper's Table 1 (p. 999) orders AI 1, program 2, human 3 and fact-checking 2, hiring 3. The codebook has E1 = program, E2 = AI and S2 = hiring, S3 = journalism. Table 1 numbering therefore cannot serve as a second source, and the 1,261/1,262 counts come from the script and cannot separate AI from program. The codebook agrees with the script. The M2/M3 column assignment rests on that one source.</li>
+<li><strong>Stale artifacts:</strong> the result CSVs are dated 21 Sep 2024 and the script and MI file 25 Sep 2024, so the deposited outputs are older than their script. Identical regeneration resolves this.</li>
+<li><strong>Model specification trap:</strong> checked for the AIC likelihood, the 1/2 coding and the independence structure (ADV-001, 002, 004). No wrong-quantity input was found in the main tables.</li>
+<li><strong>Input agreement:</strong> the 18 CSV and RDS fields agree. The regenerated and shipped imputed files agree in value on all 37 columns and 38,148 rows (maximum numeric difference 0). The RDS files differ in bytes.</li>
+</ul>
+<h2>Claims and recomputation</h2>
+<p>Conventions: REML random-intercept models pooled over 10 imputations with Rubin's rules. Rounding tolerance 0.005.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Exhibit or claim</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 3, p. 1003 (PDF text vs deposited CSV)</td>
+<td>90 estimates, 90 SEs, 90 significance marks</td>
+<td>✅ 180/180 numbers, 90/90 marks</td>
+</tr>
+<tr>
+<td>Table 3 and A1 CSVs</td>
+<td>Fresh run with an empty results folder</td>
+<td>✅ Identical after CR stripping. Converting LF to CRLF gives the shipped MD5s <code>467e2e7c…</code> and <code>fc027d36…</code>. The run's own POSIX files are not byte-identical.</td>
+</tr>
+<tr>
+<td>M1–M6 in Python</td>
+<td>statsmodels REML, all 10 imputations</td>
+<td>✅ 204/204 estimate and SE cells</td>
+</tr>
+<tr>
+<td>Table A1, supplement p. S3</td>
+<td>12 rows against the deposited CSV, by eye</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><em>F</em> for human vs program, p. 1002</td>
+<td>carEx, M1</td>
+<td>✅ 326.67 (den. df 3,444.5)</td>
+</tr>
+<tr>
+<td><em>F</em> for male vs functional, p. 1002</td>
+<td>carEx, M2</td>
+<td>✅ 0.4674 (<em>p</em> = .494). M1 0.0474 and M3 0.0046.</td>
+</tr>
+<tr>
+<td>AIC M1 and M5, p. 1005</td>
+<td>Author script</td>
+<td>✅ 13,131.12 and 13,136.12 (REML, see P2)</td>
+</tr>
+<tr>
+<td>Figure 2, p. 1004, organizational-status intervals</td>
+<td>Recomputed from M2–M4</td>
+<td>AI 0.2004 [0.0270, 0.3739]; program 0.2830 [0.1154, 0.4507]; human 0.2152 [0.0009, 0.4294]. Agrees with Table 3. Other plotted coefficients come from the same verified models. ➖ image values not digitized</td>
+</tr>
+<tr>
+<td>ICC, p. 1001</td>
+<td>Crossed null model</td>
+<td>✅ 0.0799 and 0.0059</td>
+</tr>
+<tr>
+<td>Table 2, p. 1001</td>
+<td>285/289/4; age 32.02; schooling 16.23; income 2,190.67; region 426/70/82</td>
+<td>✅ (income label: P3)</td>
+</tr>
+<tr>
+<td>Design, p. 1000</td>
+<td>132 vignettes, 22 decks of 6, 23–28 raters</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Order and response-time checks, p. 1001</td>
+<td>All 13 order and all 13 response-time interactions</td>
+<td>✅ all <em>p</em> &gt; .05 (smallest .067, human × order in the pooled model). The script has no model adding response time alone, although its order-interaction models carry it as a control (<em>p</em> = .69–.89). I fitted the four missing models and all are null (<em>p</em> ≥ .68).</td>
+</tr>
+<tr>
+<td>Mean response time "around 80 seconds", p. 1000</td>
+<td>77.8 s (median 63.5)</td>
+<td>≈</td>
+</tr>
+<tr>
+<td>Vignette judgments 3,648, p. 1000</td>
+<td>578 × 6 = 3,468</td>
+<td>⚠ P3</td>
+</tr>
+<tr>
+<td>"Around 2.6 scale points", p. 1008</td>
+<td>Unrounded M1 sum 2.684</td>
+<td>⚠ P3</td>
+</tr>
+<tr>
+<td>D-efficiency 99, power, SMOG</td>
+<td>No design or power code or German stimuli in deposit</td>
+<td>➖</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Independent approach: claims tested beyond regeneration</h2>
+<p>These analyses are exploratory. The study was not preregistered (p. 1000) and the primary results above are unchanged.</p>
+<h3>H5: organizational status for AI only</h3>
+<p>Each of the 132 vignettes is rated by 23–28 people. AI effects rest on 48 vignettes. The published models have a respondent intercept only, so ratings of one vignette are treated as independent. A vignette intercept improves the AI model (REML likelihood ratio 7.3–8.3 across imputations, boundary <em>p</em> ≤ .004).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Status effect by approach</th>
+<th>AI (48 vignettes)</th>
+<th>Program (48)</th>
+<th>Human (36)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Published model</td>
+<td>0.200, <em>p</em> = .024</td>
+<td>0.283, <em>p</em> = .001</td>
+<td>0.215, <em>p</em> = .049</td>
+</tr>
+<tr>
+<td>+ random vignette intercept, Satterthwaite df</td>
+<td>0.189 (SE 0.116), <em>p</em> = .113†</td>
+<td>0.288, <em>p</em> = .008</td>
+<td>0.224, <em>p</em> = .098</td>
+</tr>
+<tr>
+<td>Vignette-mean OLS</td>
+<td>0.205, <em>p</em> = .070</td>
+<td>0.293, <em>p</em> = .007</td>
+<td>0.281, <em>p</em> = .030</td>
+</tr>
+<tr>
+<td>Vignette-mean OLS, HC3</td>
+<td><em>p</em> = .099</td>
+<td><em>p</em> = .016</td>
+<td><em>p</em> = .070</td>
+</tr>
+<tr>
+<td>Rows, vignette-clustered CR1</td>
+<td>0.207, <em>p</em> = .043</td>
+<td>0.295, <em>p</em> = .004</td>
+<td>0.274, <em>p</em> = .023</td>
+</tr>
+<tr>
+<td>Permutation of vignette means (20,000)</td>
+<td><em>p</em> = .070</td>
+<td><em>p</em> = .005</td>
+<td><em>p</em> = .030</td>
+</tr>
+<tr>
+<td>Complete cases (520 people), published structure</td>
+<td>0.224, <em>p</em> = .017</td>
+<td>0.307, <em>p</em> &lt; .001</td>
+<td>0.182, <em>p</em> = .116</td>
+</tr>
+</tbody>
+</table></div>
+<p>† Mean of per-imputation <em>p</em> values (.102–.126). Rubin-pooled with a normal reference: <em>p</em> = .105. The other Satterthwaite entries in that row are also means. The vignette share of AI-model variance is about 0.025, below the paper's 0.05 ICC rule (p. 1001), but with about 26 raters per vignette the design effect is about 1.6, which matches the SE rising from 0.088 to 0.116.</p>
+<p>The AI estimate is positive and stable (0.19–0.22) throughout. Its <em>p</em> value is .017 to .113, so the AI-specific claim is borderline rather than refuted. The pooled effect is secure: M1 0.307 (SE 0.074), <em>p</em> &lt; .001 with the vignette intercept.</p>
+<h3>"Irrespective of the outcome and the compliance with ethical standards" (p. 1006)</h3>
+<p>I let the human–AI gap vary with outcome, transparency, bias, situation and status.
+- <strong>Sign:</strong> the human premium is positive in all eight outcome × transparency × bias cells (0.47 to 1.84; all <em>p</em> &lt; .001 in the published structure, largest <em>p</em> = .002 with a vignette intercept). This supports the claim in direction.
+- <strong>Size:</strong> it depends strongly on performance. Averaged over the other factors it is 1.64 without bias and 0.68 with bias. Human × bias is −0.96 (<em>p</em> &lt; .001; −0.95 with vignette intercept). The pattern is visible in Table 3 (bias −0.77 in M2 and −1.74 in M4, p. 1003) but untested in the paper. The joint test for the three performance interactions is χ²(3) = 54.0 (37.5 with vignette intercept), <em>p</em> &lt; .001.
+- <strong>Situation:</strong> 0.73 for newspaper, 1.18 for recruitment and 1.56 for diagnosis.</p>
+<p>The paper tests agent interactions only for organizational status (p. 1005).</p>
+<h2>Findings</h2>
+<p><strong>ADV-001 (P2): M5's agent coefficients are evaluated outside the data.</strong> The script converts factors with levels "0"/"1" by <code>as.numeric</code> (lines 150–152), giving 1 = bottom and 2 = top. The codebook defines 0/1. In the interaction model, Table 3's human coefficient of 0.77 (SE 0.22) is therefore the human–AI gap at status = 0, which no vignette has. The gap at bottom status is 1.03 (SE 0.10) and at top status 1.30 (SE 0.10). The program coefficient is −0.10 (SE 0.09) at bottom status, against −0.18 (0.20) printed. Constants are affected in all models because four binaries are coded this way. Interaction terms, main effects in M1–M4 and the paper's stated conclusions are unaffected. <em>Fix:</em> recode to 0/1 or state the reference point.</p>
+<p><strong>ADV-002 (P2): H5 depends on independence between ratings of the same vignette.</strong> See the table above. <em>Fix:</em> report vignette-level uncertainty or a crossed random effect, and base the status claim on the pooled model.</p>
+<p><strong>ADV-003 (P2): "more important who does the task than how they do the task" (p. 1006) is not supported by the model.</strong> Human minus absolute outcome is 0.063 (95% CI −0.10 to 0.23, <em>p</em> = .46). Human minus absolute bias is 0.114 (CI −0.05 to 0.28, <em>p</em> = .18). Only transparency is clearly smaller (difference 0.64). The paper's own sums (p. 1008) also have performance ahead: 2.68 against 1.47. <em>Fix:</em> describe the effects as comparable to outcome and bias.</p>
+<p><strong>ADV-004 (P2): AIC comparison across different fixed effects uses REML.</strong> REML gives a difference of 5.00; ML gives 0.32 (13,036.52 vs 13,036.84). The REML AIC also moves with covariate scaling: 13,131.12 becomes 13,117.31 after recoding binaries and dividing income by 1,000. The direction (M1 lower) holds. The joint test of the two status interactions is χ²(2) = 3.68, <em>p</em> = .16. Converges with the Codex check.</p>
+<p><strong>ADV-005 (P2): respondent-level covariates are imputed by row.</strong> Income differs within the same completed dataset for 56, 56 and 55 of 56 affected respondents in imputations 1, 5 and 10. Schooling differs too. The one missing outcome is also imputed, so <em>N</em> = 3,468 includes an imputed rating. Models without income, schooling or the imputed rating give AI status 0.203 (<em>p</em> = .022) and human 0.223 (<em>p</em> = .041), so the focal results do not hinge on this.</p>
+<p><strong>P3</strong>
+- <strong>ADV-006:</strong> 3,648 should be 3,468 (p. 1000).
+- <strong>ADV-007:</strong> Table 3's fifth column is headed "M6: All" but is M5.
+- <strong>ADV-008:</strong> "exactly at the scale's midpoint of 3.5" (p. 1000): the observed mean is 3.536 (3,467 ratings) and the midpoint of 1–7 is 4.
+- <strong>ADV-009:</strong> Table 2 income is square-root equivalized and labelled dollars, whereas the codebook defines PPP in German euros.
+- <strong>ADV-010:</strong> "around 2.6" (p. 1008) is 2.68.
+- <strong>ADV-011:</strong> the deposit ships RStudio session files, two of which contain local Windows paths, and no lockfile. <code>carEx</code> 0.2-0 does not install with car 3.1-5.</p>
+<h2>Cross-check against the two earlier audits (read after the above)</h2>
+<p><strong>Convergent:</strong> full regeneration of tables, AICs, ICCs, Table 2, row count, "M6" header, midpoint, row-wise imputation, REML AIC (Codex).</p>
+<p><strong>Divergent, resolved from primary sources:</strong>
+1. <strong>Canonical ADV-007 (P2) should be withdrawn.</strong> Only the canonical report makes this claim; Codex already places the value with M2–M4. It places <em>F</em> = 0.4674 at the end of the M1 paragraph. On p. 1002 the sentence is in the paragraph beginning "M2 for the AI is of special interest". It is correctly the M2 value.
+2. <strong><code>carEx</code> availability.</strong> The canonical report calls it retired with no build and Codex calls it unavailable locally. <code>carEx_0.2-0</code> is on R-Forge and installs and runs with car 3.1-2 on R 4.6.1. Both earlier <em>F</em> checks used substitutes (the canonical shim with a chi-square reference); the values agree with the native package.
+3. <strong>Second-language coverage.</strong> The canonical Python check used complete cases and 8/9 M1 coefficients, stating pooling was impractical. Pooled Python recompute reaches 204/204 here, as in Codex.
+4. <strong>Imputation sensitivity.</strong> The canonical report left it untested. Codex synchronized draws within person. Mine drops the affected covariates and the imputed rating.
+5. <strong>Byte identity.</strong> The canonical run was on Windows, where native CSV line endings match. On POSIX I claim content identity and identity after LF to CRLF only.</p>
+<p><strong>Not in either audit:</strong> ADV-001, ADV-002, ADV-003 and the performance-conditional analysis.</p>
+<h2>What this check does not guarantee</h2>
+<ul>
+<li>Sensitivity analyses are post hoc. A random vignette intercept partly absorbs unmodelled interactions, and treating a fixed D-efficient set as sampled is a choice. Normal-theory <em>p</em> values are used for pooled contrasts other than the Satterthwaite rows.</li>
+<li>Nothing before the deposited file was checked: recruitment, quotas, randomization and questionnaire labels.</li>
+<li>Figure 2 was regenerated and its file differs from the shipped one in bytes. I did not compare the images pixel by pixel.</li>
+<li>The R and package versions differ from the authors' R 4.3.0.</li>
+</ul>
+<h2>Artifacts</h2>
+<p>Under the audit folder: <code>scripts/</code> (run_author.R, 01_checks.R to 04_misc.R, 05_vigmeans.py, 06_table3.py, py_recompute.py, export.R) and <code>work/</code> logs. The run used <code>exec_clean/</code>, whose results folder started empty. <code>work/</code> contains local row-level files and must not be published. Archive SHA-256: <code>4dab5374f7bbb1073530d430f29f73c6e110d5de29fcad3f5294f8b9c9543c98</code>; carEx tarball SHA-256: <code>f0b6bdad750384874a5cee6720b9dcbfe88522f3775607e567878eebc10c1ea4</code>. Shipped package files were unchanged after the run.</p>
+<pre><code>summary of the run log (not verbatim)
+==== START ====
+author script, unmodified, exec_clean, empty results folder
+Pooled AIC: M1 13131.12   M5 13136.12   M6 (appendix) 3617.73
+F human=program M1 326.67 | male=serial M1 0.0474, M2 0.4674, M3 0.0046
+==== END (status: OK, 22.6 s) ====
+</code></pre>
+</main>
+<footer><div class="frame"><a href="https://www.replicationresearch.org/reprohack/">ReproHack Münster</a></div></footer>
+</body>
+</html>

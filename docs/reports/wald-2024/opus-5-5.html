@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wald et al. (2024) · Claude Opus 5.5</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="frame"><a class="wordmark" href="../../#wald-2024">ReproAI Comparisons</a>
+<p class="lead">Claude Opus 5.5</p></div></header>
+<main id="content" class="frame report">
+<h1>Computational reproducibility check — Wald et al. (2024), Opus cross-check</h1>
+<p><strong>Article.</strong> <em>Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap</em>, <em>Psychological Science</em>, 35(11), 1287–1307, <a href="https://doi.org/10.1177/09567976241266778">10.1177/09567976241266778</a>, with the final 15-page supplement and <a href="https://osf.io/w8e35/">OSF w8e35</a>.</p>
+<p><strong>Audit.</strong> Claude Opus 5.5 (<code>claude-opus-5-5</code>), 3 December 2026, following the Initial Editorial Check Runbook Step 3 and <code>REPRO_STANDARDS.md</code>. R 4.6.1 (lavaan 0.6.21, sandwich 3.1.3, survival 3.8.13, car 3.1.5) and Python 3.14.6 (statsmodels 0.15.0), macOS. All work ran on copies and printed aggregates only.</p>
+<h2>Verdict</h2>
+<p>The published numbers reproduce. The authors' raw-to-clean Study 1 pipeline regenerates all 25,646 rows, and every Study 2 coefficient I refitted matches. The problems are in what some numbers are said to mean:</p>
+<ul>
+<li>The binary-choice "main effects" in Study 2 are simple effects. The actual experience main effect is significant (<em>z</em> = −2.87, <em>p</em> = .004), where the article reports none (<em>p</em> = .438).</li>
+<li>The article says men's lower self-expectations do not affect their willingness to run. In the deposited data, they predict it about as strongly as women's do.</li>
+<li>Table A1's year 1–9 result holds on the link scale. On the probability scale the difference is significant only in years 6–9.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The main field interaction (<em>b</em> = 0.264, <em>p</em> = .012) and the preregistered intention interaction (<em>F</em> = 4.64, <em>p</em> = .032) are unaffected.</p>
+<h2>What was run, and what was reused</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Origin</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Study 1 raw → clean regeneration and Tables 1–3, A1–A2, S1–S4</td>
+<td><strong>Reused</strong> Codex scripts, rerun on copies</td>
+<td>Exit 0. Output identical to the Codex log.</td>
+</tr>
+<tr>
+<td>Study 2 ANOVAs, contrasts, alphas, mediation</td>
+<td><strong>Reused</strong> Codex R and Python scripts, rerun on copies</td>
+<td>R output identical to the Codex log (seed 12345).</td>
+</tr>
+<tr>
+<td>Study 1 covariance variants, joint tests, year-by-year contrasts, probability-scale derivatives, office splits, person-level Figure 1</td>
+<td><strong>New</strong> <code>study1.R</code>, <code>study1b.R</code></td>
+<td>Below</td>
+</tr>
+<tr>
+<td>Study 2 logistic recoding, gender-specific paths, preregistered moderated mediation</td>
+<td><strong>New</strong> <code>study2.R</code>, reading the raw export</td>
+<td>Below</td>
+</tr>
+<tr>
+<td>Second language for the new results</td>
+<td><strong>New</strong> <code>verify.py</code>, numpy and statsmodels</td>
+<td>Agrees, except for the cluster-correction difference noted under OPUS-005</td>
+</tr>
+<tr>
+<td>Figure 3 coefficient recovery</td>
+<td><strong>New</strong> <code>fig3_invert.R</code></td>
+<td>Below</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Native Stata coverage: none.</strong> Stata was unavailable. Figure 3 was examined through an R port of the <code>.do</code> specification and the authors' archived Stata output, so this is not a Stata reproduction.</p>
+<p><strong>Deposit state.</strong> By SHA-256, all 15 files in the local snapshot match the current OSF files. The one remote file it lacked, <code>stata_output_study1_marginsplot.docx</code>, was downloaded and hash-checked. OSF metadata lists no licence. The node was last modified on 19 September 2024.</p>
+<p><strong>Conventions.</strong> Rounding tolerance is the last published digit. Study 1 uses cloglog GLMs with <code>vcovCL</code> clustered by <code>Name</code>. Stars and the reported <em>p</em> values hold under HC0 (<em>p</em> = .0123 and .0709), HC1 (.0125 and .0712) and clustering by <code>NameState</code> (.0123 and .0709). The two interaction terms are jointly significant, χ²(2) = 10.53, <em>p</em> = .005, which supports the authors' main claim.</p>
+<h2>Reproduced quantities</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Quantity (locator)</th>
+<th>Published</th>
+<th>Recomputed</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opportunities / names / women's and men's runs (p. 1290, Table 1)</td>
+<td>25,646 / 6,439</td>
+<td>25,646 / 6,439; 57 and 732 runs</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>First office held, chronological (p. 1289)</td>
+<td>4,060 / 789 / 863 / 727</td>
+<td>4,060 / 789 / 863 / 727</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Female × Experience, Table 2 M1 (p. 1294)</td>
+<td>0.26 (0.11), .012</td>
+<td>0.2636 (0.1054), .0123</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Table A1 significant years (p. 1303)</td>
+<td>1–9</td>
+<td>1–9; year 9 <em>p</em> = .008, year 10 <em>p</em> = .066</td>
+<td>✅ link scale</td>
+</tr>
+<tr>
+<td>Women below men, Figure 3 (p. 1295)</td>
+<td>Through year 5</td>
+<td>Direct contrast, year 5 <em>p</em> = .018 (link), .005 (probability); year 6 <em>p</em> = .133, .095</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Opportunities at ≤ 9 years / &gt; 14 years</td>
+<td>62.53% / 19%</td>
+<td>62.53% / 18.5%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Study 2 intention interaction (p. 1300)</td>
+<td><em>F</em> = 4.64, .032</td>
+<td><em>t</em> = −2.1545, .0318 (<em>F</em> = 4.64)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Study 2 logistic terms (p. 1300)</td>
+<td>−0.21 / 0.17 / −0.77</td>
+<td>−0.2094 / 0.1699 / −0.7674</td>
+<td>✅ values, ⚠ labels</td>
+</tr>
+<tr>
+<td>Self indirect effect (p. 1301)</td>
+<td>−0.16, <em>z</em> = −4.33</td>
+<td>−0.155, <em>z</em> = −4.29, −4.30, −4.33 over three seeds</td>
+<td>≈ unseeded bootstrap</td>
+</tr>
+<tr>
+<td>Four-item composite (supp. p. 15)</td>
+<td>73.41 / 1.52 / 0.46</td>
+<td>73.41 / 1.52 / 0.46</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Findings</h2>
+<h3>P2</h3>
+<p><strong>OPUS-001 — Binary-choice "main effects" are simple effects (p. 1300).</strong> The article reports no main effect of experience (<em>b</em> = −0.21, <em>z</em> = −0.78, <em>p</em> = .438) or gender (<em>b</em> = 0.17, <em>z</em> = 0.56, <em>p</em> = .575). <code>study2_code.Rmd:302</code> fits <code>condition * male</code> with treatment coding, so these are the experience effect among men and the gender effect in the high-experience group. The same <em>z</em> and <em>p</em> values recur, up to sign, as simple contrasts later in that paragraph. With ±.5 coding, experience is <em>b</em> = −0.593, <em>z</em> = −2.87, <em>p</em> = .004 (Type III LR χ² = 8.34, <em>p</em> = .004), and gender is <em>b</em> = −0.214, <em>p</em> = .302. Python agrees. <em>Why it matters:</em> the binary result is said to parallel the intention result, and it does: both show an experience main effect. The interaction (<em>p</em> = .064) does not change. <em>Fix:</em> report sum-coded terms, or label the coefficients as simple effects.</p>
+<p><strong>OPUS-002 — The claim about men's expectations is contradicted by a direct test (p. 1301, repeated p. 1302).</strong> The article infers from men's null total effect that their lowered self-expectations do not affect their decisions. Regressing choice on self-expectations, others' expectations and condition gives the following.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Men</th>
+<th style="text-align: right;">Women</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-expectation slope, linear probability</td>
+<td style="text-align: right;">.254 (<em>p</em> &lt; .001)</td>
+<td style="text-align: right;">.264 (<em>p</em> &lt; .001)</td>
+</tr>
+<tr>
+<td>Self-expectation slope, logit</td>
+<td style="text-align: right;">1.44 (<em>p</em> &lt; .001)</td>
+<td style="text-align: right;">1.86 (<em>p</em> &lt; .001)</td>
+</tr>
+<tr>
+<td>Indirect effect of low experience [95% bootstrap CI]</td>
+<td style="text-align: right;">−.113 [−.186, −.049]</td>
+<td style="text-align: right;">−.198 [−.310, −.101]</td>
+</tr>
+<tr>
+<td>Direct effect</td>
+<td style="text-align: right;">.100 [−.010, .211]</td>
+<td style="text-align: right;">.017 [−.099, .132]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The slopes do not differ detectably by gender (logit interaction <em>p</em> = .41; intention outcome <em>p</em> = .88). The men's pattern is a negative indirect path with an opposing direct estimate, not an absent path. The men's slope is positive and significant in each half of both counterbalancing factors (<em>p</em> ≤ .008). <em>Limits:</em> exploratory and correlational. The mediator was measured after the decision for about half the sample. A non-significant difference between slopes does not establish equality.</p>
+<p><strong>OPUS-003 — The reported mediation does not isolate a gender-specific path, and the preregistered factorial mediation is absent (p. 1301; AsPredicted #89126, item 5).</strong> The preregistration specifies a moderated mediation with experience as IV and gender as moderator, run for each mediator and then both, as well as the contrast-coded mediation. The article, supplement and <code>study2_code.Rmd:474–488</code> contain only the simultaneous contrast model, and I found no disclosure of the omission. Low-experience women versus the other three cells also carries the experience main effect: for self-expectations, the three cells pooled as one group differ (<em>F</em>(2, 409) = 8.08, <em>p</em> &lt; .001). Moderated mediation through self-expectations gives index −.085 [−.215, .037]. Adding both main effects to the contrast model gives −.079 [−.180, .019]. <em>Limits:</em> my specification (both paths moderated, linear outcome, 10,000 percentile bootstraps) is one reading of the preregistration. The intervals allow a substantial gender difference. The claim that self outweighs others is better supported: the indirect effects differ by −.130 [−.222, −.052].</p>
+<p><strong>OPUS-004 — Table A1's conclusion depends on an unstated scale (pp. 1295, 1303).</strong> <code>study1_code.Rmd:1656–1671</code> computes derivatives of the cloglog linear predictor. The text describes marginal effects on the propensity to run and then turns to predicted probabilities. Averaged over observed covariates, the women-minus-men difference in probability slope is −0.06 percentage points in year 1 (<em>p</em> = .32), 0.01 in year 2 (<em>p</em> = .91), and significant only in years 6–9 (0.33–0.37, <em>p</em> = .019–.038). Year 5 has <em>p</em> = .065 and year 10 <em>p</em> = .081. Covariates at their means give the same four years. <em>Why it matters:</em> the early years, where the gender gap is significant, are not where women's probability rises detectably faster. <em>Fix:</em> state the scale, or report both. The link-scale analysis is valid. Averaged over the sample's experience distribution, the probability-slope difference is 0.12 points per year (<em>p</em> = .030), so the broad conclusion holds on both scales.</p>
+<p><strong>OPUS-005 — Table S4 attributes to minority status a change produced by restricting the sample (supp. pp. 13–14).</strong> The supplement says the model with the minority control seems to change the gender-by-experience effect. Before adding the control, the House-only model already gives <em>b</em> = 0.171, <em>p</em> = .223. Adding it gives <em>b</em> = 0.163, <em>p</em> = .244. The Python <em>p</em> values are .216 and .235, from its different cluster-covariance calculation. <em>Limits:</em> this subset has 24 women's runs. The other offices supply 33 of 57 women's runs from 24% of opportunities. A three-way test finds no reliable office difference (χ²(2) = 2.30, <em>p</em> = .316).</p>
+<p><strong>OPUS-006 — Figure 1 counts person-years as people (p. 1293).</strong> Independently derived and shared with Codex ADV-002. <code>study1_code.Rmd:1439</code> gives <code>Surv()</code> all 25,646 rows. With one row per person (6,445 name-state keys, 789 events), cumulative incidence at year 20 is 23.1% for men and 30.8% for women, against 6.1% and 10.3% in the published construction. The first year in which women's curve exceeds men's moves from 6 to 8, or to 10 with delayed entry. The printed levels are too low by a factor of about three to four at year 20, and the pattern survives. Figure only.</p>
+<h3>P3</h3>
+<p><strong>OPUS-007 — Figure 3 predates the deposited data.</strong> Independently derived and shared with Codex ADV-003. Inverting the archived Stata margins recovers quadratics to within 7×10⁻⁶, implying Experience = .17151 and Experience² = −.008199. The deposited CSV and <code>.dta</code> both give .16861 and −.008096. The cause is not identified. The Stata output is dated 26 March 2024 and the data 19 September 2024. The article's five-year conclusion holds in the refit.</p>
+<p><strong>OPUS-008 — The linear interaction is described as an average effect (p. 1294).</strong> 0.264 is the slope difference at zero years, outside the data range. Averaged over the sample, the link-scale difference is 0.080 (SE 0.030, <em>p</em> = .008). Significance holds and the size falls by about 70%.</p>
+<p><strong>OPUS-009 — Two prose slips.</strong> Page 1289 attaches 21% to the 6,439 pool members. The computed quantity is 789 runners out of 3,734 unique candidate names (21.1%). Page 1296 says women ran more than men later in their careers, while p. 1295 reports that difference as non-significant.</p>
+<p><strong>OPUS-010 — Public Study 2 data still contain identifying fields.</strong> Confirms ADV-007 in the previous ReproHack report. IP address and coordinates are populated for all 430 raw records in the current OSF file. No analysis uses them. Raise this with the authors. This entry reports only counts.</p>
+<h2>Runbook failure modes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw → clean labels</td>
+<td>Field keys and columns regenerate. Study 2 condition agrees with the cell counts and comprehension check. Gender code 0 = female matches the script and Table A3.</td>
+</tr>
+<tr>
+<td>Right quantity in the model</td>
+<td>OPUS-001, -003, -004, -006</td>
+</tr>
+<tr>
+<td>Stale artefacts</td>
+<td>OPUS-007</td>
+</tr>
+<tr>
+<td>Method note for non-identical values</td>
+<td>Given for the bootstrap, Python clustering and Stata margins</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Comparison with the other audits</h2>
+<p><strong>Canonical DeepSeek report.</strong>
+- It marks the logistic "Experience" and "Gender" rows ✅ with recomputed values −0.207, 0.173 and −0.771. Its saved logs contain none of these. They show a female-reference fit with experience −0.977 (<em>p</em> = .002), gender −0.170 and interaction 0.767. A high-experience, male-reference fit gives −0.209, 0.170 and −0.767. The logged experience coefficient changes from −0.977 to −0.21 with the reference group, which is the evidence for OPUS-001.
+- It says the raw Study 2 file has 432 records. It has 430 plus two metadata rows.
+- It places the four-item ANOVA on supplement p. 14. It is on p. 15.
+- It did not regenerate Study 1 from raw data (its ADV-003) or check figures against their estimators.
+- It verifies Table A1 on the link scale without testing the probability-scale reading.</p>
+<p><strong>Codex report.</strong> Its raw regeneration is stronger than DeepSeek's, and its rerun output matched here.
+- It marks the logistic result ✅. It names the reference group but does not flag the "main effect" wording.
+- Its Figure 1 sensitivity compounds hazards conditional on an election occurring at that exact year of experience, which describes someone with an election every year (529 of 5,906 men have a row in year 1). That is why its year-20 ordering reverses to 38.9% for women and 40.5% for men. The person-level curve keeps women higher, so the ordering change comes from that risk set.
+- It excluded preregistration compliance and IP or geolocation fields from scope.</p>
+<p><strong>Convergent:</strong> sample sizes, all main coefficients, Figure 1 and Figure 3 problems, bootstrap variation.</p>
+<h2>Limits</h2>
+<ul>
+<li>No native Stata run, and no full knit of either R Markdown file. <code>miceadds</code> was not installed. The authors' wrapper was replaced by the same <code>vcovCL</code> call, as in the source notes.</li>
+<li>The inventory covers the principal, table and prose claims above. Scored cell counts are Codex's, not mine. Cell-by-cell scoring was not repeated.</li>
+<li>The Study 2 recruitment funnel, free-text exclusions and original archival sources were not checkable from the deposit.</li>
+<li>The moderated mediation, gender-specific paths, office splits and probability-scale tests are my analyses. They assume no unmeasured confounding of the mediator and choice.</li>
+<li>Four of the six P2 findings (OPUS-001 to -004) concern interpretation or reporting. None shows a wrong published coefficient.</li>
+</ul>
+<h2>Artefacts</h2>
+<p><code>scripts/{study1,study1b,study2,fig3_invert}.R</code>, <code>scripts/{verify,osf_list}.py</code>, <code>scripts/reused/</code> (Codex copies); <code>logs/</code>. Deposited <code>study1_code.Rmd</code> SHA-256 <code>6931954f…</code>, <code>study2_code.Rmd</code> <code>3e5f101b…</code>.</p>
+</main>
+<footer><div class="frame"><a href="https://www.replicationresearch.org/reprohack/">ReproHack Münster</a></div></footer>
+</body>
+</html>
