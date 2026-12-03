@@ -23,7 +23,7 @@
     "title": "Mood, arousal, and background music during sustained attention",
     "article": "https://doi.org/10.1038/s41598-024-60218-z",
     "primary": "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
-    "primary_model": "ReproAI",
+    "primary_model": "DeepSeek (ReproAI)",
     "summary": "The music conditions differ in several measures, but the reaction-time evidence weakens when trials are grouped by participant. Opus traces some published contrasts to pooled regressions and recovers the reported reaction-time mediation estimates from go trials."
   },
   {
@@ -41,7 +41,7 @@
     "title": "Social Status and the Moral Acceptance of Artificial Intelligence",
     "article": "https://doi.org/10.15195/v11.a36",
     "primary": "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
-    "primary_model": "ReproAI",
+    "primary_model": "DeepSeek (ReproAI)",
     "summary": "The regression tables reproduce. Neon confirms that the ReproAI report mislocated a framing test, and both follow-up audits qualify the AIC comparison. Opus also finds that accounting for repeated ratings of the same AI vignette widens uncertainty about the status effect."
   }
 ]

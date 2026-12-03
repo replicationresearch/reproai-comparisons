@@ -111,7 +111,7 @@ def main():
 <main id="content" class="frame">
 <section class="assessment" id="overall-assessment" aria-labelledby="assessment-heading">
 <h2 id="assessment-heading">Overall assessment</h2>
-<p class="byline">Agreed by Gemini 4 Neon, Claude Opus 5.5, GPT Sol 6.2 and Münster DeepSeek-V4-Flash.</p>
+<p class="byline">Initial assessment agreed by Gemini 4 Neon, Claude Opus 5.5, GPT Sol 6.2 and Münster DeepSeek-V4-Flash. Original-audit attribution subsequently corrected.</p>
 {assessment}
 </section>
 <div class="layout">

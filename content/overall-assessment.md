@@ -9,4 +9,4 @@
 
 **For editorial use, treat DeepSeek as a first pass.** Before accepting a consequential result as reproduced, verify the precise claim against the final publication, trace the inputs and preprocessing, and check that runnable code and saved results support it within a stated tolerance. Independently rerun critical checks where feasible. Record unavailable checks as unverified, and label sensitivity analyses separately.
 
-Three of the five original audits are confirmed DeepSeek runs. The other two are labelled ReproAI and have unspecified initial model provenance. The runs differed in materials, access, tools, and scope. These cases demonstrate failure modes without establishing their frequency or ranking the models.
+All five original audits used DeepSeek, including the two published under the ReproAI label. The audits varied in which materials and tools they used and which claims they attempted. These cases document specific verification failures and guide a controlled rerun. A comparison of model performance requires identical inputs, tools, and targets on each paper.
